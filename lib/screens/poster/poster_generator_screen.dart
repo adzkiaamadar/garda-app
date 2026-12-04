@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:klock_app/widgets/poster_template.dart';
+import 'package:garda_app/widgets/poster_template.dart';
 import 'package:printing/printing.dart';
 import '../../models/student_model.dart';
 import '../../models/examination_model.dart';

@@ -9,8 +9,8 @@ import 'screens/main_shell.dart';
 
 /// Root widget aplikasi Garda App.
 /// Mengatur tema (Light/Dark/System) dan routing otomatis berdasarkan status login Firebase.
-class KlockApp extends ConsumerWidget {
-  const KlockApp({super.key, this.startupError});
+class GardaApp extends ConsumerWidget {
+  const GardaApp({super.key, this.startupError});
   final Object? startupError;
 
   @override

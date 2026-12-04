@@ -23,5 +23,5 @@ Future<void> main() async {
   }
 
   // ProviderScope membungkus seluruh aplikasi agar state management Riverpod bisa bekerja
-  runApp(ProviderScope(child: KlockApp(startupError: startupError)));
+  runApp(ProviderScope(child: GardaApp(startupError: startupError)));
 }
