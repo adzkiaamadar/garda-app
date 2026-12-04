@@ -44,7 +44,7 @@ flutter_launcher_icons:
   ios: true
   image_path: assets/images/garda_app.png
   adaptive_icon_background: "#1759E6"
-  adaptive_icon_foreground: assets/images/garda_app.png
+  adaptive_icon_foreground: assets/images/garda_launcher_foreground.png
   remove_alpha_ios: true
 
 

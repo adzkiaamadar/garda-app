@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:klock_app/core/theme.dart';
+import 'package:garda_app/core/theme.dart';
 
 class GardaPillInput extends StatelessWidget {
   final TextEditingController controller;

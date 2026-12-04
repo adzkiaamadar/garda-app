@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-import 'package:klock_app/core/theme.dart';
+import 'package:garda_app/core/theme.dart';
 import 'garda_logo_header.dart';
 import 'garda_pill_input.dart';
 import 'auth_repository.dart';
