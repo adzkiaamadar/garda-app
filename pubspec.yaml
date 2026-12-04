@@ -1,4 +1,4 @@
-name: klock_app
+name: garda_app
 description: "Garda App - Monitoring kesehatan siswi asrama dengan Riverpod dan Firebase."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
@@ -44,6 +44,7 @@ flutter_launcher_icons:
   ios: true
   image_path: assets/images/garda_app.png
   adaptive_icon_background: "#1759E6"
+  adaptive_icon_foreground: assets/images/garda_app.png
   remove_alpha_ios: true
 
 
