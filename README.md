@@ -1,62 +1,88 @@
-# Klock App — Firebase Starter
+# Garda App — Student Health Monitoring
 
-Proyek praktik Firebase untuk siswa yang sudah terbiasa Flutter dan Riverpod.
-**UI sudah selesai.** Kerjakan hanya TODO integrasi Firebase.
+**Garda** adalah aplikasi monitoring kesehatan yang dirancang untuk membantu pengelolaan dan pemantauan data kesehatan siswi secara digital.
 
-1. Baca [brief siswa PDF](docs/BRIEF-SISWA.pdf).
-2. Buka folder ini sebagai proyek Flutter terpisah.
-3. Jalankan `flutter pub get`.
-4. Ikuti [12 TODO Firebase](FIREBASE_TODO.md) berurutan.
-5. Jalankan F5 di VS Code atau `flutter run` setelah konfigurasi siap.
+Aplikasi ini dikembangkan menggunakan **Flutter, Dart, Firebase, dan Riverpod** dengan fokus pada pencatatan pemeriksaan, pemantauan kondisi kesehatan, serta penyajian informasi dalam bentuk yang mudah dipahami.
 
-## Kondisi awal yang disengaja
+## Fitur Utama
 
-- F01 belum diisi: aplikasi menampilkan pemberitahuan Firebase belum terhubung.
-- Setelah F01, stream sesi belum berfungsi sampai F03-F04 selesai.
-- Sesudah login, riwayat/avatar bisa error sampai F07/F10 selesai.
-- Method Firebase yang belum dikerjakan melempar `UnimplementedError`.
-- Helper rules dimulai dengan `return false`: tidak ada akses terbuka.
-- Tidak ada mode demo, login palsu, konfigurasi Firebase, atau password bawaan.
+- **Dashboard** — Menampilkan ringkasan informasi kesehatan.
+- **Manajemen Siswi** — Mengelola data siswi.
+- **Pemeriksaan Kesehatan** — Mencatat hasil pemeriksaan kesehatan.
+- **Monitoring** — Memantau perkembangan dan riwayat kesehatan.
+- **Poster Kesehatan** — Menghasilkan poster informasi kesehatan berdasarkan data pemeriksaan.
 
-## Alat dan platform
+*Catatan: Sesuaikan daftar fitur dengan implementasi aktual aplikasi.*
 
-Flutter dengan Dart sesuai `sdk: ^3.13.2`, Android SDK, VS Code + ekstensi Flutter/Dart,
-akun Google, internet, serta perangkat berkamera depan. Android adalah baseline;
-iOS opsional dengan Mac/Xcode. Tidak perlu Firebase CLI, FlutterFire CLI, Node.js,
-atau npm. Setup dan publikasi rules dilakukan melalui browser Firebase Console.
+## Teknologi
 
-Android package: `id.sch.klock.klock_app`.
-iOS bundle ID: `id.sch.klock.klockApp`.
+- Flutter & Dart
+- Firebase
+- Cloud Firestore
+- Riverpod
+- Android SDK
 
-Setiap peserta mengunduh konfigurasi native proyeknya sendiri. Letakkan JSON Android
-di `android/app/google-services.json`. File konfigurasi diabaikan Git agar tidak
-menyalin proyek sample/teman. Untuk penilaian dari clean clone, trainer menambahkan
-konfigurasi proyek latihan yang sesuai sebelum menjalankan aplikasi.
+## Persiapan dan Instalasi
 
-## File yang dikerjakan
+Pastikan perangkat pengembangan sudah memiliki Flutter SDK, Dart SDK, Android SDK, serta VS Code atau Android Studio.
 
-- `lib/main.dart`: F01, inisialisasi Firebase.
-- `lib/features/auth/auth_repository.dart`: F03-F05, login/sesi/identitas/logout.
-- `firestore.rules`: F06, helper pemilik dan konsistensi batch.
-- `lib/features/attendance/data/attendance_repository.dart`: F07-F09, metadata/batch/foto.
-- `lib/features/profile/profile_repository.dart`: F10, baca/simpan avatar.
-- `firestore.indexes.json`: F11, catatan konfigurasi exemption yang diterapkan di Console.
-- `evidence/hasil-uji.md`: F12, hasil pengujian nyata.
+### 1. Clone Repository
 
-F02 dikerjakan di Authentication Console. Provider, model, kamera, kompresi,
-penanganan error UI, dan seluruh widget tidak perlu diubah.
-
-## Pemeriksaan
-
-```sh
-flutter analyze
-flutter test
+```bash
+git clone https://github.com/adzkiaamadar/garda-app.git
 ```
 
-Tes bawaan memeriksa UI/domain/kamera yang sudah disiapkan; **tidak membuktikan**
-TODO Firebase sudah lengkap atau rules server sudah benar. Gunakan matriks brief
-dan sesi QA bersama trainer untuk menguji backend nyata.
+### 2. Masuk ke Folder Project
 
-Jangan memakai `allow read, write: if true`, hardcoded login, timestamp HP, atau
-menyimpan password untuk membuat UI tampak bekerja. Proyek ini memakai Spark dan
-Blob foto maksimal 100 KB, bukan Cloud Storage/Functions.
+```bash
+cd garda-app
+```
+
+### 3. Install Dependencies
+
+```bash
+flutter pub get
+```
+
+### 4. Konfigurasi Firebase
+
+Hubungkan project dengan Firebase sesuai konfigurasi aplikasi.
+
+Pastikan file konfigurasi Android tersedia di:
+
+```text
+android/app/google-services.json
+```
+
+Jangan mengunggah file konfigurasi atau kredensial sensitif ke repository publik jika tidak diperlukan.
+
+### 5. Jalankan Aplikasi
+
+```bash
+flutter run
+```
+
+## Struktur Project
+
+Struktur berikut merupakan gambaran pengelompokan kode aplikasi:
+
+```text
+lib/
+├── core/
+│   ├── theme.dart
+│   └── ...
+├── features/
+│   ├── dashboard/
+│   ├── students/
+│   ├── health_check/
+│   ├── monitoring/
+│   └── ...
+├── main.dart
+└── ...
+```
+
+## Pengembangan
+
+Sebelum melakukan perubahan kode, pastikan:
+
+1. Meng
