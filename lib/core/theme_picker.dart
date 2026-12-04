@@ -19,7 +19,7 @@ class ThemePicker extends ConsumerWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          for (final mode in [ThemeMode.light, ThemeMode.system, ThemeMode.dark])
+          for (final mode in [ThemeMode.light, ThemeMode.dark])
             Tooltip(
               message: _label(mode),
               child: Semantics(

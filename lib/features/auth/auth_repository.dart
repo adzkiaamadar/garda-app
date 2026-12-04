@@ -1,31 +1,37 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+/// Provider untuk menyediakan instance [AuthRepository] ke seluruh aplikasi.
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => AuthRepository(FirebaseAuth.instance),
 );
 
+/// Repository yang menangani autentikasi Firebase (Login, Pantau Sesi, dan Logout).
 class AuthRepository {
   AuthRepository(this.auth);
   final FirebaseAuth auth;
 
+  /// Masuk menggunakan Email dan Kata Sandi yang terdaftar di Firebase Authentication.
+  /// Jika gagal (salah sandi, email tidak ditemukan, dll.), FirebaseAuthException
+  /// dilempar agar UI (LoginPage) dapat menampilkan pesan error yang sesuai.
   Future<void> signIn(String email, String password) async {
-    // TODO-F03: Login Email/Password. Biarkan exception ditangani UI.
-    throw UnimplementedError('TODO-F03: hubungkan login ke Firebase Auth.');
+    await auth.signInWithEmailAndPassword(email: email, password: password);
   }
 
+  /// Mendengarkan perubahan status login secara realtime (`authStateChanges`).
+  /// Stream ini otomatis memancarkan objek `User` saat login dan `null` saat logout.
   Stream<User?> watchSession() {
-    // TODO-F04: Dengarkan perubahan sesi; jangan simpan status login sendiri.
-    throw UnimplementedError('TODO-F04: dengarkan sesi Firebase Auth.');
+    return auth.authStateChanges();
   }
 
+  /// Mengambil nama tampilan user aktif (displayName -> prefix email -> fallback 'Siswi').
   String get studentName {
-    // TODO-F04: Gunakan displayName, lalu email sebelum @, lalu "Siswi".
-    return 'Siswi';
+    final user = auth.currentUser;
+    return user?.displayName ?? user?.email?.split('@').first ?? 'Siswi';
   }
 
+  /// Mengakhiri sesi login di Firebase Authentication.
   Future<void> signOut() async {
-    // TODO-F05: Keluar dari Firebase Auth, bukan hanya pindah halaman.
-    throw UnimplementedError('TODO-F05: tutup sesi Firebase Auth.');
+    await auth.signOut();
   }
 }

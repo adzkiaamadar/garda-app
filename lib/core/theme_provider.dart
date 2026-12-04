@@ -9,10 +9,7 @@ class ThemePreference extends AsyncNotifier<ThemeMode> {
   @override
   Future<ThemeMode> build() async {
     final value = await storage.getString('theme');
-    return ThemeMode.values.firstWhere(
-      (mode) => mode.name == value,
-      orElse: () => ThemeMode.system,
-    );
+    return value == ThemeMode.light.name ? ThemeMode.light : ThemeMode.dark;
   }
 
   Future<void> setMode(ThemeMode mode) async {

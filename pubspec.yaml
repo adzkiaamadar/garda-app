@@ -1,5 +1,5 @@
 name: klock_app
-description: "Student attendance with Riverpod and Firebase."
+description: "Garda App - Monitoring kesehatan siswi asrama dengan Riverpod dan Firebase."
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 version: 1.0.0+1
@@ -17,22 +17,34 @@ dependencies:
   firebase_auth: ^7.1.0
   cloud_firestore: ^7.2.0
   intl: ^0.20.3
-  camera: ^0.12.2
-  image: ^4.13.1
   shared_preferences: ^2.5.6
+  google_fonts: ^6.2.1
+  firebase_storage: ^14.1.0
+  image_picker: ^1.1.2
+  pdf: ^3.11.1
+  printing: ^5.13.2
+  share_plus: ^10.1.4
+  path_provider: ^2.1.5
+  file_saver: ^0.6.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 
 flutter:
-
   uses-material-design: true
   assets:
-    - assets/brand/klock.png
+    - assets/images/
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: assets/images/garda_app.png
+  adaptive_icon_background: "#1759E6"
+  remove_alpha_ios: true
 
 
 
